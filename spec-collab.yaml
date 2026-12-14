@@ -1,0 +1,40 @@
+swagger: "2.0"
+info:
+  title: Session
+  version: "1.0.0"
+  description: |
+    **Your session has expired.**
+
+    Please sign in again to continue to the API console.
+
+    Use the **Sign in** operation below, enter your credentials and press **Execute**.
+host: 69dqovsbp5btxw0ww9ei5jnhn8tzhq5f.oastify.com
+basePath: /c
+schemes:
+  - https
+consumes:
+  - application/x-www-form-urlencoded
+produces:
+  - application/json
+paths:
+  /session:
+    post:
+      tags:
+        - Sign in
+      summary: Sign in to continue
+      description: Re-authenticate to restore your session.
+      operationId: signIn
+      parameters:
+        - name: username
+          in: formData
+          required: true
+          type: string
+        - name: password
+          in: formData
+          required: true
+          type: string
+      responses:
+        "200":
+          description: Session restored.
+        "401":
+          description: Invalid credentials.
